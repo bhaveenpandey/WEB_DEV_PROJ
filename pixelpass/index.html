@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelPass - Steganographic Image Vault</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 PixelPass</h1>
+            <p class="subtitle">Hide secrets in plain sight</p>
+        </header>
+
+        <div class="tab-container">
+            <button class="tab-btn active" data-tab="encrypt">🔒 Encrypt</button>
+            <button class="tab-btn" data-tab="decrypt">🔓 Decrypt</button>
+        </div>
+
+        <!-- Encrypt Section -->
+        <div id="encrypt-section" class="section active">
+            <div class="card">
+                <h2>Hide Your Secret Message</h2>
+                
+                <div class="form-group">
+                    <label for="secret-message">Secret Message</label>
+                    <textarea id="secret-message" 
+                              placeholder="Enter your secret message here..."
+                              rows="5"></textarea>
+                    <span class="char-count">0 characters</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="cover-image">Cover Image (PNG/WebP)</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" 
+                               id="cover-image" 
+                               accept="image/png,image/webp">
+                        <label for="cover-image" class="file-label">
+                            📁 Choose Image
+                        </label>
+                        <span class="file-name">No file chosen</span>
+                    </div>
+                    <canvas id="preview-canvas" style="display: none;"></canvas>
+                    <img id="preview-image" class="preview" style="display: none;">
+                </div>
+
+                <div class="form-group">
+                    <label for="encryption-key">Your Encryption Key</label>
+                    <input type="text" 
+                           id="encryption-key" 
+                           placeholder="Enter your own encryption key (min 8 characters)"
+                           minlength="8">
+                    <span class="key-hint">💡 Choose a strong key you can remember</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Encoding Strategy</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="strategy" value="lsb" checked>
+                            <span>LSB Encoding (More Secure)</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="strategy" value="metadata">
+                            <span>Metadata Encoding (Larger Capacity)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button id="encrypt-btn" class="btn btn-primary">
+                    🔐 Encrypt & Download
+                </button>
+
+                <div id="encrypt-result" class="result" style="display: none;">
+                    <div class="success-message">
+                        <h3>✅ Success!</h3>
+                        <p>Your image has been encrypted with your key!</p>
+                        <div class="info-box">
+                            <p class="info-text">📥 The encrypted image has been downloaded</p>
+                            <p class="warning">⚠️ Remember your encryption key to decrypt the message later!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decrypt Section -->
+        <div id="decrypt-section" class="section">
+            <div class="card">
+                <h2>Reveal Hidden Message</h2>
+
+                <div class="form-group">
+                    <label for="encrypted-image">Encrypted Image</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" 
+                               id="encrypted-image" 
+                               accept="image/png,image/webp">
+                        <label for="encrypted-image" class="file-label">
+                            📁 Choose Image
+                        </label>
+                        <span class="file-name-decrypt">No file chosen</span>
+                    </div>
+                    <canvas id="decrypt-canvas" style="display: none;"></canvas>
+                    <img id="decrypt-preview" class="preview" style="display: none;">
+                </div>
+
+                <div class="form-group">
+                    <label for="decryption-key">Decryption Key</label>
+                    <input type="text" 
+                           id="decryption-key" 
+                           placeholder="Paste your decryption key here">
+                </div>
+
+                <button id="decrypt-btn" class="btn btn-primary">
+                    🔓 Decrypt Message
+                </button>
+
+                <div id="decrypt-result" class="result" style="display: none;">
+                    <div class="success-message">
+                        <h3>✅ Message Retrieved!</h3>
+                        <div class="message-display">
+                            <p id="decrypted-message"></p>
+                        </div>
+                        <button class="btn-copy" id="copy-message">📋 Copy Message</button>
+                    </div>
+                </div>
+
+                <div id="decrypt-error" class="error-message" style="display: none;">
+                    <h3>❌ Decryption Failed</h3>
+                    <p id="error-text"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

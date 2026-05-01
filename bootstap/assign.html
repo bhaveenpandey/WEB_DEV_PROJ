@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assignment</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+      body {
+        background-color: #1a1a1a;
+      }
+      .d-block w-100{
+        object-fit: cover;
+      }
+      .reelb{
+        display: flex;
+        justify-content: center;
+      }
+      .carousel slide carousel-fade{
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      footer {
+  text-align: center;
+  padding: 5px;
+  font-size: smaller;
+  border-top: 1px solid gray;
+  color: rgb(255, 255, 255);
+}
+
+  .card-img-top{
+    object-fit: cover;
+  }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar  -->
+    <nav
+      class="navbar navbar-expand-lg bg-body-tertiary"
+      class="navbar bg-dark border-bottom border-body"
+      data-bs-theme="dark"
+    >
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">bootstrap</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNavAltMarkup"
+          aria-controls="navbarNavAltMarkup"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+          <div class="navbar-nav">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+            <a class="nav-link" href="#">About Us</a>
+            <a class="nav-link" href="#">Home</a>
+            <a class="nav-link disabled" aria-disabled="true">Contact</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+<div class="content" style="display: grid; gap: 30px;">
+
+ <!-- Carousel -->
+      <div id="carouselExampleFade" class="carousel slide carousel-fade">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img
+              src="https://blogs.gomechanic.com/wp-content/uploads/2020/06/2020-Toyota-Fortuner-e1591266406214.jpeg"
+              class="d-block w-100"
+              alt="FOTUNER"
+              width="100%"
+            />
+          </div>
+          <div class="carousel-item">
+            <img
+              src="https://imgd-ct.aeplcdn.com/664x415/n/cw/ec/138899/safari-facelift-right-front-three-quarter-2.jpeg?isig=0&q=80"
+              class="d-block w-100"
+              alt="SAFARI"
+              <!-- height="900px" -->
+            />
+          </div>
+          <div class="carousel-item">
+            <img
+              src="https://imgcdn.zigwheels.vn/large/gallery/exterior/28/648/toyota-hilux-front-angle-low-view-707033.jpg"
+              class="d-block w-100"
+              alt="HILUX"
+              <!-- height="900px" -->
+            />
+          </div>
+          <div class="carousel-item">
+            <img
+              src="https://images.overdrive.in/wp-content/uploads/2023/04/LR-Defender-130-Outbound-1-900x506.jpg"
+              class="d-block w-100"
+              alt="DEFENDER"
+              <!-- height="900px" -->
+            />
+          </div>
+        </div>
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#carouselExampleFade"
+          data-bs-slide="prev"
+        >
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#carouselExampleFade"
+          data-bs-slide="next"
+        >
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+
+<!-- cards -->
+    <div class="cards" style="display: flex; flex-direction:row;gap: 10px ; justify-content: space-around; flex-wrap: wrap;">
+        <div class="card border-info mb-3" style="max-width: 18rem">
+          <img src="https://www.jazzycars.in/wp-content/uploads/2023/08/WhatsApp-Image-2023-08-06-at-7.06.31-PM.jpeg" class="card-img-top" alt="..." height="200px"/>
+          <div class="card-body">
+            <h5 class="card-title">Fortuner</h5>
+            <p class="card-text">
+              Some quick example text to build on the card title and make up the
+              bulk of the card’s content.
+            </p>
+            <div class="reelb">
+                <a href="https://www.youtube.com/shorts/McY3Bd_iAcQ" class="btn btn-primary">REEL</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card border-info mb-3" style="width: 18rem">
+          <img src="https://imgcdn.zigwheels.vn/large/gallery/exterior/28/648/toyota-hilux-front-angle-low-view-707033.jpg" class="card-img-top" alt="..." height="200px"/>
+          <div class="card-body">
+            <h5 class="card-title">Hilux</h5>
+            <p class="card-text">
+              Some quick example text to build on the card title and make up the
+              bulk of the card’s content.
+            </p>
+            <div class="reelb">
+                <a href="https://www.youtube.com/shorts/McY3Bd_iAcQ" class="btn btn-primary">REEL</a>
+            </div>
+            
+          </div>
+        </div>
+
+        <div class="card border-info mb-3" style="width: 18rem">
+          <img src="https://imgd-ct.aeplcdn.com/664x415/n/cw/ec/138899/safari-facelift-right-front-three-quarter-2.jpeg?isig=0&q=80" class="card-img-top" alt="..." height="200px"/>
+          <div class="card-body">
+            <h5 class="card-title">Safari</h5>
+            <p class="card-text">
+              Some quick example text to build on the card title and make up the
+              bulk of the card’s content.
+            </p>
+         <div class="reelb">
+                <a href="https://www.youtube.com/shorts/McY3Bd_iAcQ" class="btn btn-primary">REEL</a>
+            </div>  
+          </div>
+        </div>
+
+         <div class="card border-info mb-3" style="width: 18rem">
+          <img src="https://images.overdrive.in/wp-content/uploads/2023/04/LR-Defender-130-Outbound-1-900x506.jpg" class="card-img-top" alt="..." height="200px"/>
+          <div class="card-body">
+            <h5 class="card-title">Defender</h5>
+            <p class="card-text">
+              Some quick example text to build on the card title and make up the
+              bulk of the card’s content.
+            </p>
+          <div class="reelb">
+                <a href="https://www.youtube.com/shorts/McY3Bd_iAcQ" class="btn btn-primary">REEL</a>
+            </div>
+        </div>
+
+      </div>
+    </div>
+</div>
+<hr>
+<footer class="copy">
+  &copy Assignment - 1 Completed | 1 May 2026
+</footer>
+  </body>
+</html>
